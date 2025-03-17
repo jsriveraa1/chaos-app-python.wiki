@@ -29,7 +29,7 @@
 [2025-03-17 07:30:51 INFO] The steady-state has deviated, a weakness may have been discovered
 ```
 
-## Experimento de carga
+### Experimento de carga
 
 ```console
 [2025-03-17 07:50:06 INFO] Validating the experiment's syntax
