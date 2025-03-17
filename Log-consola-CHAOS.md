@@ -1,4 +1,4 @@
-### Experimento de escalabilidad
+### Experimento de recuperación de fallos
 ```console
 [2025-03-17 07:30:08 INFO] Validating the experiment's syntax
 [2025-03-17 07:30:08 INFO] Experiment looks valid
