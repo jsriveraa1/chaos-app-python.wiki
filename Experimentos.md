@@ -98,6 +98,9 @@ Para este escenario se definió el siguiente experimento:
 Se tienen dos tareas disponibles y activas
 ![image](https://github.com/user-attachments/assets/1e7e4776-bb84-4213-abcd-c0b99956f41f)
 
+Al validar lo reportado por el experimento podemos ver:
+![image](https://github.com/user-attachments/assets/cc6477b2-6687-4fdd-abb0-e5530e8774d1)
+
 Con el siguiente JSON de chaos toolkitaws, realiza el apagado de una tarea aleatoriamente:
 
 ![image](https://github.com/user-attachments/assets/c3674369-475a-4436-ab32-0054a4e5973c)
@@ -112,7 +115,12 @@ Con el siguiente JSON de chaos-toolkitaws, se realiza la validación de la canti
 ![image](https://github.com/user-attachments/assets/5f18a61e-88f4-42fa-8be3-b6f106edad27)
 
 ## Resultado
-
+```console
+Al validar la hipotesis la herramienta nos genera el siguiente error debido a que no se cumple con los esperado
+[2025-03-17 07:30:51 INFO] Probe: validacion de la cantidad de tareas del servicio
+[2025-03-17 07:30:51 CRITICAL] Steady state probe 'validacion de la cantidad de tareas del servicio' is not in the given tolerance so failing this experiment
+[2025-03-17 07:30:51 INFO] Let's rollback...
+```
 [Resultados experimento de recuperación de fallos](https://github.com/jsriveraa1/chaos-app-python/tree/main/experiments/experiment-recuperacion)
 
 ## Analisis del resultado
