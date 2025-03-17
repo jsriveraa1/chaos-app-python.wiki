@@ -1,4 +1,8 @@
+# Introducción
+
 Para dar inicio a la presentación de los diferentes experimentos realizados, lo primero sera la presentación del servicio realizado en lenguaje de programación Python, utilizando Flask, la cual tiene dos operaciones o APIS muy sencillas:
+
+## Servicios disponibles
 
 | Operación   | Salud                                           |
 |-------------|-------------------------------------------------|
@@ -14,6 +18,8 @@ Para dar inicio a la presentación de los diferentes experimentos realizados, lo
 | Descripción | Permite realizar una operación semejante a las que observamos en la vida real, se desarrollo con el fin de agregar un retraso dinamico de entre 0 a 5s, permitiendo simular trafico real en momentos de alta concurrencia o procesamiento. |
 | Parametros  | N/A                                             |
 
+## Atributos de la Infraestructura implementada
+
 La insfraestructura implementada se compone de un servicio, el cual tiene una tarea con replicación, es decir son dos tareas, con la siguiente configuración:
 
 | Atributo   | Capacidad                                       |
@@ -21,13 +27,13 @@ La insfraestructura implementada se compone de un servicio, el cual tiene una ta
 | CPU      | 0.25 vCPU                                             |
 | Memory    | 1 GB                                      |
 
-
 ***
 
 # Experimento de Disponibilidad
 
 Se realiza este primer experimento para tomar como referencia o base:
 
+## Descripción del experimento
 
 | FUENTE              | Usuarios                                                                                                                                               |
 |---------------------|--------------------------------------------------------------------------------------------------------------------|
@@ -40,6 +46,8 @@ Para este escenario se definio el siguiente experimento:
 
 [Experimento base](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-normal/experiment-normal.json)
 
+## Escenario de la hipótesis
+
 | Atributo    |                                        |
 |-------------|----------------------------------------|
 | Tareas utilizadas en la prueba | 2                   |
@@ -49,6 +57,7 @@ Para este escenario se definio el siguiente experimento:
 | Número máximo VU    | 100 VU                         |
 | Tiempo de la prueba | 25 s                           |
 
+## Resultado
 [Resultado experimento base](https://github.com/jsriveraa1/chaos-app-python/tree/main/experiments/experiment-normal)
 
 Analisis del resultado:
@@ -61,6 +70,8 @@ Analisis del resultado:
 
 # Experimento de Escalabilidad
 
+## Descripción del experimento
+
 | FUENTE              | Usuarios                                                                                                                                               |
 |---------------------|--------------------------------------------------------------------------------------------------------------------|
 | Estimulo            | Caida repentino en una hora con alta concurrencia debido a una hora de alta transaccionalidad                                                                                  |
@@ -72,6 +83,8 @@ Analisis del resultado:
 Para este escenario se definió el siguiente experimento:
 
 [Experimento de escalibilidad](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-escalabiliad/experiment-escalabilidad.json)
+
+## Escenario de la hipotesis
 
 | Atributo    |                                        |
 |-------------|----------------------------------------|
@@ -98,16 +111,22 @@ Inicio de una nueva tarea:
 Con el siguiente JSON de chaos-toolkitaws, se realiza la validación de la cantidad de tareas corriendo (running):
 ![image](https://github.com/user-attachments/assets/5f18a61e-88f4-42fa-8be3-b6f106edad27)
 
+## Resultado
+
 [Resultados experimento de escalabilidad](https://github.com/jsriveraa1/chaos-app-python/tree/main/experiments/experiment-escalabiliad)
 
-## Analisis del resultado:
-* [La hipotesis no se cumple](https://github.com/jsriveraa1/chaos-app-python/wiki/Log-consola-CHAOS) debido a la recuperación de la tarea detenida no es la ideal de acuerdo al tiempo propuesto.
+## Analisis del resultado
+* [La hipótesis no se cumple](https://github.com/jsriveraa1/chaos-app-python/wiki/Log-consola-CHAOS) debido a la recuperación de la tarea detenida no es la ideal de acuerdo al tiempo propuesto.
 * El tiempo promedio de respuesta de las solicitudes aumento significativamente cuando en el servicio ECS quedo con una sola tarea.
 
+## Mejora sugerida
+* Configurar AutoScaling en ECS con la finalidad de escalar dinámicamente según la carga, adicional permite definir políticas de escalado como por ejemplo por uso de CPU, memoria, horas picos, etc ... y por ultimo me permite maneja desiredCount de acuerdo a la demanda.
 
 ***
  
 # Experimento de carga
+
+## Descripción del experimento
 
 | FUENTE              | Usuarios                                                                                                                                               |
 |---------------------|--------------------------------------------------------------------------------------------------------------------|
@@ -120,6 +139,8 @@ Con el siguiente JSON de chaos-toolkitaws, se realiza la validación de la canti
 Para este escenario se definió el siguiente experimento:
 
 [Experimento de carga](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-load/v2/experiment-k6.json)
+
+## Escenario de la hipótesis
 
 | Atributo    |                                        |
 |-------------|----------------------------------------|
@@ -138,6 +159,8 @@ Durante la ejecución de la prueba se valida que chaos-toolkitaws realice satisf
 Se valida la disminución del 50% de las tareas.
 ![image](https://github.com/user-attachments/assets/e0c551df-4046-46ec-b36b-3b845fb3663b)
 
+## Resultado
+
 [Resultados del experimento de carga](https://github.com/jsriveraa1/chaos-app-python/tree/main/experiments/experiment-load/v2)
 
 ## Analisis de resultado
@@ -146,10 +169,15 @@ Se valida la disminución del 50% de las tareas.
 
 Resultados tomados de [k6-10vus.log](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-normal/k6-10vus.log), [k6-test-10uv.log](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-load/v2/k6-test-10uv.log), [k6-100vus.log](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-normal/k6-100vus.log) y [k6-test-100uv.log](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-load/v2/k6-test-100uv.log)
 
-Debido a los resultados y de acuerdo a la hipotesis la herramienta echos muestra el error el log,
+Debido a los resultados y de acuerdo a la hipótesis la herramienta echos muestra el error el log,
 ```console
 [2025-03-17 07:50:57 INFO] Steady state hypothesis: Consumo del servicio /operation
 [2025-03-17 07:50:57 INFO] Probe: validacion de una duracion de respuesta inferior a 6s para 10uv concurrente
 [2025-03-17 07:50:57 CRITICAL] Steady state probe 'validacion de una duracion de respuesta inferior a 6s para 10uv concurrente' is not in the given tolerance so failing this experiment
 ```
-[Reporte en html de la hipotesis y su ejecución](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-load/v2/report.html)
+[Reporte en html de la hipótesis y su ejecución](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-load/v2/report.html)
+
+## Mejoras sugeridas
+* Configurar AutoScaling en ECS con la finalidad de escalar dinámicamente según la carga, adicional permite definir políticas de escalado como por ejemplo por uso de CPU, memoria, horas picos, etc ... y por ultimo me permite maneja desiredCount de acuerdo a la demanda.
+* Complementando la mejora anterior configurar alarmas con CloudWatch seria una buena idea para notificar tiempos de respuesta de las API altos para ajustar si es necesario.
+* Usar [Circut breaker](https://medium.com/geekculture/design-patterns-for-microservices-circuit-breaker-pattern-276249ffab33) a nivel de mejorar la arquitectura de Software con el fin de evitar que un servidor que esta fallando le sigan llegando peticiones y reducir la carga al sistema.
