@@ -183,4 +183,5 @@ Debido a los resultados y de acuerdo a la hipótesis la herramienta echos muestr
 * Usar [Circut breaker](https://medium.com/geekculture/design-patterns-for-microservices-circuit-breaker-pattern-276249ffab33) a nivel de mejorar la arquitectura de Software con el fin de evitar que un servidor que esta fallando le sigan llegando peticiones y reducir la carga al sistema.
 
 ## Conclusiones
-* El uso de 
+* El uso de Ingeniera del Caos usando herramientas como chaos genera empatía con escenarios de falla, agregando el caos como un excelente complemento para la visión de un nuevo sistema o proyecto, incluso de los ya existentes, al momento de estimar, medir y realizar diseños de las arquitecturas de insfraestructura como también de software.
+* Visualizando entornos retadores donde el caos predomina podemos ser capaces que nuestra insfraestructura sea capaz de reaccionar automáticamente a los fallos, disminuyendo la indisponibilidad, pero para esto la observabilidad es importante para identificar errores de manera rapida. 
