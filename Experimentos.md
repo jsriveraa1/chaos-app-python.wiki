@@ -77,9 +77,9 @@ Para este escenario se definió el siguiente experimento:
 | Tareas utilizadas en la prueba | 2                   |
 | Servicio de ECS degradado    | Si                    |
 | Tareas detenidas    | 1                    |
-| Número minimo VU    | 20 VU                          |
-| Número máximo VU    | 50 VU                          |
-| Tiempo de la prueba | 10 s                           |
+| Número minimo VU    | 100 VU                          |
+| Número máximo VU    | 1000 VU                          |
+| Tiempo de la prueba | 30 s                           |
 
 Se tienen dos tareas disponibles y activas
 ![image](https://github.com/user-attachments/assets/1e7e4776-bb84-4213-abcd-c0b99956f41f)
@@ -97,8 +97,39 @@ Inicio de una nueva tarea:
 Con el siguiente JSON de chaos-toolkitaws, se realiza la validación de la cantidad de tareas corriendo (running):
 ![image](https://github.com/user-attachments/assets/5f18a61e-88f4-42fa-8be3-b6f106edad27)
 
-
-**MOSTRAR RESULTADOS DEL EXPERIMENTO DE ESCALABILIDAD**
+[Resultados experimento de escalabilidad](https://github.com/jsriveraa1/chaos-app-python/tree/main/experiments/experiment-escalabiliad)
 
 Analisis del resultado:
-* Con gran rapidez se realiza la recuperación de las tareas asignadas, sin embargo, la latencia sigue mostrando número más elevados.
+* [La hipotesis no se cumple](https://github.com/jsriveraa1/chaos-app-python/wiki/Log-consola-CHAOS) debido a la recuperación de la tarea detenida no es la ideal de acuerdo al tiempo propuesto.
+* El tiempo promedio de respuesta de las solicitudes aumento significativamente cuando en el servicio ECS quedo con una sola tarea.
+
+
+***
+ 
+# Experimento de carga
+
+| FUENTE              | Usuarios                                                                                                                                               |
+|---------------------|--------------------------------------------------------------------------------------------------------------------|
+| Estimulo            | Caida repentina del 50% de las tareas de un servicio ECS en un tiempo de alta transaccionalidad                                                                                  |
+| Artefacto           | chaos-app-python                                                                                                                                       |
+| Ambiente            | Sistema en medio de fallos                                                                                                                            |
+| Respuesta | El debe responder satisfactoriamente en momentos de alta transaccionalidad con el 50% de sus tareas activas |
+| Estimación | Se espero que en máximo 6 segundos se de por atendido cada solicitud |
+
+Para este escenario se definió el siguiente experimento:
+
+[Experimento de escalibilidad](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-escalabiliad/experiment-escalabilidad.json)
+
+| Atributo    |                                        |
+|-------------|----------------------------------------|
+| Tareas utilizadas en la prueba | 2                   |
+| Servicio de ECS degradado    | Si                    |
+| Tareas detenidas    | 1                              |
+| Número minimo VU    | 10 VU                          |
+| Número máximo VU    | 100 VU                         |
+| Tiempo de la prueba | 30 s                           |
+
+![image](https://github.com/user-attachments/assets/e0c551df-4046-46ec-b36b-3b845fb3663b)
+
+
+![image](https://github.com/user-attachments/assets/1ab04993-ea35-469b-935e-fa0afa83d767)
