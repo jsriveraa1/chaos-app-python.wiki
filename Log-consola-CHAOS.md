@@ -28,3 +28,30 @@
 [2025-03-17 07:30:51 INFO] Experiment ended with status: deviated
 [2025-03-17 07:30:51 INFO] The steady-state has deviated, a weakness may have been discovered
 ```
+
+## Experimento de carga
+
+```console
+[2025-03-17 07:50:06 INFO] Validating the experiment's syntax
+[2025-03-17 07:50:06 INFO] Experiment looks valid
+[2025-03-17 07:50:06 INFO] Running experiment: Cual es impacto en la duración de las solicitudes de un servicio ECS al eliminar el 50% de sus tareas y aumentar la demanda de solicitudes ?
+[2025-03-17 07:50:06 INFO] Steady-state strategy: default
+[2025-03-17 07:50:06 INFO] Rollbacks strategy: default
+[2025-03-17 07:50:06 INFO] Steady state hypothesis: Consumo del servicio /operation
+[2025-03-17 07:50:06 INFO] Probe: validacion de una duracion de respuesta inferior a 6s para 10uv concurrente
+[2025-03-17 07:50:06 INFO] Probe: validacion de una duracion de respuesta inferior a 6s para 100uv concurrente
+[2025-03-17 07:50:06 INFO] Steady state hypothesis is met!
+[2025-03-17 07:50:06 INFO] Playing your experiment's method now...
+[2025-03-17 07:50:06 INFO] Action: update-desired-count
+[2025-03-17 07:50:07 INFO] Action: run-script
+[2025-03-17 07:50:07 INFO] Running /Users/juanse/Documents/Projects/chaos/chaos-app-python/api-test.js
+[2025-03-17 07:50:26 INFO] Action: run-script
+[2025-03-17 07:50:26 INFO] Running /Users/juanse/Documents/Projects/chaos/chaos-app-python/api-test.js
+[2025-03-17 07:50:57 INFO] Steady state hypothesis: Consumo del servicio /operation
+[2025-03-17 07:50:57 INFO] Probe: validacion de una duracion de respuesta inferior a 6s para 10uv concurrente
+[2025-03-17 07:50:57 CRITICAL] Steady state probe 'validacion de una duracion de respuesta inferior a 6s para 10uv concurrente' is not in the given tolerance so failing this experiment
+[2025-03-17 07:50:57 INFO] Let's rollback...
+[2025-03-17 07:50:57 INFO] No declared rollbacks, let's move on.
+[2025-03-17 07:50:57 INFO] Experiment ended with status: deviated
+[2025-03-17 07:50:57 INFO] The steady-state has deviated, a weakness may have been discovered
+```
