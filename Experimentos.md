@@ -60,7 +60,7 @@ Analisis del resultado:
 
 | FUENTE              | Usuarios                                                                                                                                               |
 |---------------------|--------------------------------------------------------------------------------------------------------------------|
-| Estimulo            | Aumento repentino en la concurrencia debido a una hora de alta transaccionalidad                                                                                  |
+| Estimulo            | Caida repentino en una hora con alta concurrencia debido a una hora de alta transaccionalidad                                                                                  |
 | Artefacto           | chaos-app-python                                                                                                                                       |
 | Ambiente            | Sistema con fallos en medio de sus operaciones cotidianas                                                                                                                            |
 | Respuesta | El sistema ajusta dinamicamente sus recursos computacionales tras la perdida de una tarea en el cluster definido para atender las operaciones |
@@ -75,8 +75,8 @@ Para este escenario se definio el siguiente experimento:
 | Servicio de ECS degradado    | Si                    |
 | Tareas detenidas    | 1                    |
 | Número minimo VU    | 20 VU                          |
-| Número máximo VU    | 100 VU                         |
-| Tiempo de la prueba | 25 s                           |
+| Número máximo VU    | 50 VU                          |
+| Tiempo de la prueba | 10 s                           |
 
 Se tienen dos tareas disponibles y activas
 ![image](https://github.com/user-attachments/assets/1e7e4776-bb84-4213-abcd-c0b99956f41f)
@@ -91,4 +91,4 @@ Se desactiva el 50%:
 **MOSTRAR RESULTADOS DEL EXPERIMENTO DE ESCALABILIDAD**
 
 Analisis del resultado:
-* A pesar que el ECS logra recuperar la tarea que ha sido apagada, la latencia sigue mostrando número más elevados.
+* Con gran rapidez se realiza la recuperación de las tareas asignadas, sin embargo, la latencia sigue mostrando número más elevados.
