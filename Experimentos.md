@@ -38,16 +38,18 @@ Se realiza este primer experimento para tomar como referencia o base:
 
 Para este escenario se definio el siguiente experimento:
 
-**AGREGAR LINK DEL EXPERIMENTO EN CONDICIONES NORMALES **
+[Experimento base](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-normal/experiment-normal.json)
 
 | Atributo    |                                        |
 |-------------|----------------------------------------|
 | Tareas utilizadas en la prueba | 2                   |
 | Servicio de ECS degradado    | No                    |
 | Tareas detenidas    | 0                    |
-| Número minimo VU    | 20 VU                          |
-| Número máximo VU    | 50 VU                          |
+| Número minimo VU    | 10 VU                          |
+| Número máximo VU    | 100 VU                         |
 | Tiempo de la prueba | 25 s                           |
+
+[Resultado experimento base](https://github.com/jsriveraa1/chaos-app-python/tree/main/experiments/experiment-normal)
 
 Analisis del resultado:
 * El resultado del experimento es lo esperado, sin embargo validando los logs de respuesta se encuentra que la latencia esta elevada y puede perjudicar al sistema en situaciones con un pico más elevado, incluso cuando ocurran inconvenientes o errores con la insfraestructura.
@@ -62,12 +64,13 @@ Analisis del resultado:
 |---------------------|--------------------------------------------------------------------------------------------------------------------|
 | Estimulo            | Caida repentino en una hora con alta concurrencia debido a una hora de alta transaccionalidad                                                                                  |
 | Artefacto           | chaos-app-python                                                                                                                                       |
-| Ambiente            | Sistema con fallos en medio de sus operaciones cotidianas                                                                                                                            |
+| Ambiente            | Sistema en medio de fallos                                                                                                                            |
 | Respuesta | El sistema ajusta dinamicamente sus recursos computacionales tras la perdida de una tarea en el cluster definido para atender las operaciones |
+| Estimación | Se espero que en máximo 15 segundos se genere automaticamente una nueva tarea |
 
-Para este escenario se definio el siguiente experimento:
+Para este escenario se definió el siguiente experimento:
 
-**AGREGAR LINK DEL EXPERIMENTO EN CONDICIONES ECS CON EL 50% Y ESCALAMIENTO **
+[Experimento de escalibilidad](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-escalabiliad/experiment-escalabilidad.json)
 
 | Atributo    |                                        |
 |-------------|----------------------------------------|
@@ -90,6 +93,10 @@ Se desactiva el 50%:
 
 Inicio de una nueva tarea:
 ![image](https://github.com/user-attachments/assets/07b69f83-eb2b-49cb-9803-cc84698adf4e)
+
+Con el siguiente JSON de chaos-toolkitaws, se realiza la validación de la cantidad de tareas corriendo (running):
+![image](https://github.com/user-attachments/assets/5f18a61e-88f4-42fa-8be3-b6f106edad27)
+
 
 **MOSTRAR RESULTADOS DEL EXPERIMENTO DE ESCALABILIDAD**
 
