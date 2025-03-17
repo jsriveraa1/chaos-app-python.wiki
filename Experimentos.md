@@ -54,6 +54,7 @@ Para este escenario se definio el siguiente experimento:
 Analisis del resultado:
 * El resultado del experimento es lo esperado, sin embargo validando los logs de respuesta se encuentra que la latencia esta elevada y puede perjudicar al sistema en situaciones con un pico más elevado, incluso cuando ocurran inconvenientes o errores con la insfraestructura.
 
+[Se genera reporte en HTML utilizando chaos report](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-normal/report.html)
 
 ***
 
