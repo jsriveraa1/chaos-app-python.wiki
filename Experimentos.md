@@ -77,14 +77,14 @@ Analisis del resultado:
 | Estimulo            | Caida repentino en una hora con alta concurrencia debido a una hora de alta transaccionalidad                                                                                  |
 | Artefacto           | chaos-app-python                                                                                                                                       |
 | Ambiente            | Sistema en medio de fallos                                                                                                                            |
-| Respuesta | El sistema ajusta dinamicamente sus recursos computacionales tras la perdida de una tarea en el cluster definido para atender las operaciones |
+| Respuesta | El sistema ajusta dinámicamente sus recursos computacionales tras la perdida de una tarea en el cluster definido para atender las operaciones |
 | Estimación | Se espero que en máximo 15 segundos se genere automaticamente una nueva tarea |
 
 Para este escenario se definió el siguiente experimento:
 
-[Experimento de recuperación de fallos](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-escalabiliad/experiment-escalabilidad.json)
+[Experimento de recuperación de fallos](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-recuperacion/experiment-recuperacion.json)
 
-## Escenario de la hipotesis
+## Escenario de la hipótesis
 
 | Atributo    |                                        |
 |-------------|----------------------------------------|
@@ -113,7 +113,7 @@ Con el siguiente JSON de chaos-toolkitaws, se realiza la validación de la canti
 
 ## Resultado
 
-[Resultados experimento de recuperación de fallos](https://github.com/jsriveraa1/chaos-app-python/tree/main/experiments/experiment-escalabiliad)
+[Resultados experimento de recuperación de fallos](https://github.com/jsriveraa1/chaos-app-python/tree/main/experiments/experiment-recuperacion)
 
 ## Analisis del resultado
 * [La hipótesis no se cumple](https://github.com/jsriveraa1/chaos-app-python/wiki/Log-consola-CHAOS) debido a la recuperación de la tarea detenida no es la ideal de acuerdo al tiempo propuesto.
