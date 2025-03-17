@@ -68,7 +68,7 @@ Analisis del resultado:
 ***
 
 
-# Experimento de Escalabilidad
+# Experimento de Recuperación de fallos
 
 ## Descripción del experimento
 
@@ -82,7 +82,7 @@ Analisis del resultado:
 
 Para este escenario se definió el siguiente experimento:
 
-[Experimento de escalibilidad](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-escalabiliad/experiment-escalabilidad.json)
+[Experimento de recuperación de fallos](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-escalabiliad/experiment-escalabilidad.json)
 
 ## Escenario de la hipotesis
 
@@ -113,7 +113,7 @@ Con el siguiente JSON de chaos-toolkitaws, se realiza la validación de la canti
 
 ## Resultado
 
-[Resultados experimento de escalabilidad](https://github.com/jsriveraa1/chaos-app-python/tree/main/experiments/experiment-escalabiliad)
+[Resultados experimento de recuperación de fallos](https://github.com/jsriveraa1/chaos-app-python/tree/main/experiments/experiment-escalabiliad)
 
 ## Analisis del resultado
 * [La hipótesis no se cumple](https://github.com/jsriveraa1/chaos-app-python/wiki/Log-consola-CHAOS) debido a la recuperación de la tarea detenida no es la ideal de acuerdo al tiempo propuesto.
@@ -181,3 +181,6 @@ Debido a los resultados y de acuerdo a la hipótesis la herramienta echos muestr
 * Configurar AutoScaling en ECS con la finalidad de escalar dinámicamente según la carga, adicional permite definir políticas de escalado como por ejemplo por uso de CPU, memoria, horas picos, etc ... y por ultimo me permite maneja desiredCount de acuerdo a la demanda.
 * Complementando la mejora anterior configurar alarmas con CloudWatch seria una buena idea para notificar tiempos de respuesta de las API altos para ajustar si es necesario.
 * Usar [Circut breaker](https://medium.com/geekculture/design-patterns-for-microservices-circuit-breaker-pattern-276249ffab33) a nivel de mejorar la arquitectura de Software con el fin de evitar que un servidor que esta fallando le sigan llegando peticiones y reducir la carga al sistema.
+
+## Conclusiones
+* El uso de 
