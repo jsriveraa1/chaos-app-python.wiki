@@ -99,7 +99,7 @@ Con el siguiente JSON de chaos-toolkitaws, se realiza la validación de la canti
 
 [Resultados experimento de escalabilidad](https://github.com/jsriveraa1/chaos-app-python/tree/main/experiments/experiment-escalabiliad)
 
-Analisis del resultado:
+## Analisis del resultado:
 * [La hipotesis no se cumple](https://github.com/jsriveraa1/chaos-app-python/wiki/Log-consola-CHAOS) debido a la recuperación de la tarea detenida no es la ideal de acuerdo al tiempo propuesto.
 * El tiempo promedio de respuesta de las solicitudes aumento significativamente cuando en el servicio ECS quedo con una sola tarea.
 
@@ -118,18 +118,30 @@ Analisis del resultado:
 
 Para este escenario se definió el siguiente experimento:
 
-[Experimento de escalibilidad](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-escalabiliad/experiment-escalabilidad.json)
+[Experimento de carga](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-load/v2/experiment-k6.json)
 
 | Atributo    |                                        |
 |-------------|----------------------------------------|
-| Tareas utilizadas en la prueba | 2                   |
+| Tareas utilizadas en la prueba | 1                   |
 | Servicio de ECS degradado    | Si                    |
 | Tareas detenidas    | 1                              |
 | Número minimo VU    | 10 VU                          |
 | Número máximo VU    | 100 VU                         |
 | Tiempo de la prueba | 30 s                           |
 
-![image](https://github.com/user-attachments/assets/e0c551df-4046-46ec-b36b-3b845fb3663b)
-
+Durante la ejecución de la prueba se valida que chaos-toolkitaws realice satisfactoriamente la actualización del servicio y ahora solo trabaje con una sola tarea, realizando la detención de la tarea sobrante, para esto se utilizo el siguiente JSON:
+![image](https://github.com/user-attachments/assets/d435c13b-d842-442a-b044-51a3f87e09b4)
 
 ![image](https://github.com/user-attachments/assets/1ab04993-ea35-469b-935e-fa0afa83d767)
+
+Se valida la disminución del 50% de las tareas.
+![image](https://github.com/user-attachments/assets/e0c551df-4046-46ec-b36b-3b845fb3663b)
+
+[Resultados del experimento de carga](https://github.com/jsriveraa1/chaos-app-python/tree/main/experiments/experiment-load/v2)
+
+## Analisis de resultado
+
+![image](https://github.com/user-attachments/assets/1769a069-32a6-4cf6-8ae8-095ccf0bc69f)
+
+Resultados tomados de [k6-10vus.log](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-normal/k6-10vus.log), [k6-test-10uv.log](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-load/v2/k6-test-10uv.log), [k6-100vus.log](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-normal/k6-100vus.log) y [k6-test-100uv.log](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-load/v2/k6-test-100uv.log)
+
