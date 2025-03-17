@@ -88,6 +88,9 @@ Con el siguiente JSON de chaos toolkitaws, realiza el apagado de una tarea aleat
 Se desactiva el 50%: 
 ![image](https://github.com/user-attachments/assets/10887fa8-bcd2-4c99-8836-0de6c1f82f81)
 
+Inicio de una nueva tarea:
+![image](https://github.com/user-attachments/assets/07b69f83-eb2b-49cb-9803-cc84698adf4e)
+
 **MOSTRAR RESULTADOS DEL EXPERIMENTO DE ESCALABILIDAD**
 
 Analisis del resultado:
