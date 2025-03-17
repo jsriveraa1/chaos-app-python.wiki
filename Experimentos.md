@@ -81,5 +81,14 @@ Para este escenario se definio el siguiente experimento:
 Se tienen dos tareas disponibles y activas
 ![image](https://github.com/user-attachments/assets/1e7e4776-bb84-4213-abcd-c0b99956f41f)
 
-Se desactiva el 50% 
+Con el siguiente JSON de chaos toolkitaws, realiza el apagado de una tarea aleatoriamente:
+
+![image](https://github.com/user-attachments/assets/c3674369-475a-4436-ab32-0054a4e5973c)
+
+Se desactiva el 50%: 
 ![image](https://github.com/user-attachments/assets/10887fa8-bcd2-4c99-8836-0de6c1f82f81)
+
+**MOSTRAR RESULTADOS DEL EXPERIMENTO DE ESCALABILIDAD**
+
+Analisis del resultado:
+* A pesar que el ECS logra recuperar la tarea que ha sido apagada, la latencia sigue mostrando número más elevados.
