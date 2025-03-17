@@ -145,3 +145,10 @@ Se valida la disminución del 50% de las tareas.
 
 Resultados tomados de [k6-10vus.log](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-normal/k6-10vus.log), [k6-test-10uv.log](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-load/v2/k6-test-10uv.log), [k6-100vus.log](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-normal/k6-100vus.log) y [k6-test-100uv.log](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-load/v2/k6-test-100uv.log)
 
+Debido a los resultados y de acuerdo a la hipotesis la herramienta echos muestra el error el log,
+```console
+[2025-03-17 07:50:57 INFO] Steady state hypothesis: Consumo del servicio /operation
+[2025-03-17 07:50:57 INFO] Probe: validacion de una duracion de respuesta inferior a 6s para 10uv concurrente
+[2025-03-17 07:50:57 CRITICAL] Steady state probe 'validacion de una duracion de respuesta inferior a 6s para 10uv concurrente' is not in the given tolerance so failing this experiment
+```
+[Reporte en html de la hipotesis y su ejecución](https://github.com/jsriveraa1/chaos-app-python/blob/main/experiments/experiment-load/v2/report.html)
